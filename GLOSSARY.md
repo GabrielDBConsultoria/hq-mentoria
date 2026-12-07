@@ -1,6 +1,6 @@
 # Linguagem ubíqua do HQ
 
-Vocabulário compartilhado entre como o HQ trabalha (negócio) e como o agente é montado (arquitetura). Fonte única para `hq-mentoria` e `hq-mulder`. Os termos do mod `context-guard` estão em [`mods/context-guard/GLOSSARY.md`](./mods/context-guard/GLOSSARY.md). O [`CONTEXT.md`](./CONTEXT.md) da raiz fica só como redirecionamento legado.
+Vocabulário compartilhado entre como o HQ trabalha (negócio) e como o agente é montado (arquitetura). Fonte canônica para a Araçá HQ, incluindo `hq-mentoria` e `hq-mulder`. O PCH disponibiliza uma cópia sincronizada da versão homologada, identificada pelo commit de origem. Os termos do mod `context-guard` estão em [`mods/context-guard/GLOSSARY.md`](./mods/context-guard/GLOSSARY.md). O [`CONTEXT.md`](./CONTEXT.md) da raiz fica só como redirecionamento legado.
 
 ## Como o HQ trabalha
 
@@ -9,8 +9,14 @@ Linha de trabalho com objetivo e entrega próprios, que pode viver em um ou mais
 _Avoid_: projeto, área
 
 **Mesa**:
-Workspace local que agrupa o contexto de uma frente.
-_Avoid_: pasta de repos
+Unidade de organização e gestão do trabalho, independente do ambiente de execução. Mesas principais: HQ Mentoria, Xodó de Minas e Pesquisa, Inovação e Desenvolvimento (P&D).
+_Avoid_: pasta de repos, ambiente de execução
+
+**Kit**:
+Estrutura padronizada de recursos que materializa uma mesa no Notion.
+
+**Workflow**:
+Sequência organizada de atividades para alcançar um resultado. Um agente pode atuar em múltiplos workflows; Dante, na mesa P&D, atua em leitura assistida e engenharia do conhecimento.
 
 **Projeto**:
 Iniciativa que percorre Discovery, PRD, OpenSpec e Apply até a entrega.
@@ -25,7 +31,7 @@ O Project declarado como governante de uma mudança; um repo pode participar de 
 _Avoid_: Project guia
 
 **Sessão**:
-Conversa contínua entre Gabriel e um agente num harness, do abrir ao encerrar.
+Instância de trabalho de um agente em determinado contexto, da abertura ao encerramento; pode incluir uma conversa contínua com Gabriel.
 _Avoid_: sessão para o registro escrito ou para a página do Notion
 
 **Handoff**:
@@ -71,11 +77,11 @@ _Avoid_: mentor, "Mulder" para o material de origem (diga material de origem do 
 ## Como o agente é montado
 
 **Agente**:
-Papel nomeado do HQ, com perfil e escopo próprios, independente do harness que o executa. Sem perfil carregado, vale "sem persona".
+Identidade lógica nomeada do HQ, com perfil, competências, responsabilidades e escopo próprios, independente do harness, modelo e superfície. Sem perfil carregado, vale "sem persona".
 _Avoid_: nome de harness (Claude HQ, Codex HQ), modelo
 
 **Harness**:
-Programa que executa o agente e impõe permissões, ferramentas e hooks.
+Software que viabiliza a atuação do agente, disponibilizando modelos, ferramentas, contexto, mecanismos de execução e controles de acesso, incluindo hooks quando suportados. Exemplos: Claude Code, Claude Chat, ChatGPT, Codex, Cursor, Antigravity e Hermes.
 _Avoid_: agente, IDE, modelo
 
 **Harness do projeto**:
@@ -83,14 +89,40 @@ O que um projeto define em volta do harness: contexto que orienta (`AGENTS.md`) 
 _Avoid_: "o harness" sozinho
 
 **Superfície**:
-Interface por onde Gabriel opera o agente. O servidor onde roda entra como qualificador, por exemplo `CLI (VPS)`.
+Interface por onde Gabriel opera o agente, por exemplo terminal, IDE, navegador ou aplicativo móvel. O ambiente de execução é uma dimensão separada.
 _Avoid_: ambiente, host, plataforma
+
+**Modelo**:
+Motor de inteligência utilizado pelo agente, independente de sua identidade lógica.
+
+**Ambiente de Execução**:
+Infraestrutura computacional onde o trabalho acontece: local (GABRIELG15), remoto persistente (VPS) ou cloud gerenciada pelo harness (temporária ou persistente). Web é superfície, não ambiente.
 
 ## Como os dois lados se ligam
 
-- Toda sessão tem exatamente um agente, um harness e uma superfície. Trocar de agente ou de harness abre uma nova sessão, na mesma frente e no mesmo handoff.
+- Toda sessão tem exatamente um agente, um harness e uma superfície de referência; modelo e ambiente de execução são dimensões independentes. Trocar de agente ou de harness abre uma nova sessão, na mesma frente e no mesmo handoff.
 - Uma frente é realizada por issues handoff, e o Project de execução as reúne.
 - A memória canônica da frente e o registro de sessão guardam o que a frente decidiu e onde parou.
 - Donos de domínio da memória canônica: Notion (visão atual) — Rita, substituta Kai; repos (histórico — `hq-registros`, `GLOSSARY.md`, ADRs) — Dana e Orion (Mentor); GitHub Projects — Kai.
 - Orion e Fox Mulder são agentes; o perfil de cada um define o escopo.
 - O harness do projeto é o que um projeto entrega ao harness para o agente trabalhar naquela frente.
+
+## Governança de entregas técnicas
+
+**Issue principal**: unidade de planejamento da demanda, com escopo e critérios de aceite.
+
+**Sub-issue**: unidade de trabalho que decompõe a demanda quando necessário, vinculada à issue principal.
+
+**Pull Request (PR)**: unidade de entrega técnica e revisão, contendo mudanças coesas, issues relacionadas, resumo, evidências de validação, riscos e pendências. Uma frente pode ter vários PRs, especialmente entre repositórios; não forçar agrupamentos artificiais.
+
+**Draft PR**: PR em elaboração, preferencialmente aberto cedo após o primeiro commit da branch, para dar visibilidade à implementação. Opcional em alterações pequenas.
+
+**Review**: validação técnica e/ou homologação conforme o risco e as autorizações vigentes.
+
+**Merge**: incorporação da entrega homologada, respeitando as permissões e regras do repositório.
+
+Fluxo preferencial: issue principal → decomposição em sub-issues quando necessária → branch → Draft PR → implementação e evidências → Ready for Review → review → merge autorizado. O PR referencia as issues; não substitui o backlog. Usar vínculos de fechamento apenas para issues efetivamente concluídas. Evitar commit direto na main.
+
+Cada mesa mantém uma visão dos PRs em construção e uma fila de homologação no GitHub Projects. O agente gerencia a execução; o coordenador consolida as entregas; Gabriel homologa o que exige sua decisão. No encerramento técnico, registrar PRs, issues, evidências e pendências no handoff. Entregas sem alteração versionada não exigem PR artificial.
+
+Decisões aprovadas na sessão de 06/12/2026 (issue #53). A reconciliação das propriedades do Notion e a sincronização da cópia homologada no PCH são etapas separadas.
