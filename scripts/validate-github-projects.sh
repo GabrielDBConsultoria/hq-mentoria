@@ -184,7 +184,8 @@ fi
 
 if [[ "$KEEP_DRAFT" -eq 0 ]]; then
   log "### 8. Delete draft \`${DRAFT_ID}\`"
-  if gh project item-delete "$PROJECT" --owner "$OWNER" --id "$DRAFT_ID" --yes >/dev/null 2>"${TMP_JSON}.err"; then
+  # Note: gh project item-delete has no --yes flag (gh >= 2.x); deletion is non-interactive.
+  if gh project item-delete "$PROJECT" --owner "$OWNER" --id "$DRAFT_ID" >/dev/null 2>"${TMP_JSON}.err"; then
     log "- OK draft deleted"
   else
     fail "could not delete draft ${DRAFT_ID}: $(tr '\n' ' ' <"${TMP_JSON}.err")"

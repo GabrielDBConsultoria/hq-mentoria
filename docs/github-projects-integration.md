@@ -102,7 +102,7 @@ gh project item-add "$PROJECT" --owner "$OWNER" \
 gh project item-edit --id "$ITEM_ID" --project-id "$PROJECT_NODE_ID" \
   --field-id "$STATUS_FIELD_ID" --single-select-option-id "$OPTION_ID"
 
-# Cleanup draft
+# Cleanup draft (sem --yes: o flag não existe no gh project item-delete)
 gh project item-delete "$PROJECT" --owner "$OWNER" --id "$DRAFT_ID"
 ```
 
@@ -172,15 +172,18 @@ Enquanto Apps de terceiros (Cursor, Codex Connector) não expuserem Projects, o 
 
 ## Critério de aceite
 
-- [ ] Leitura: `gh project view/field-list/item-list` no #29 com token do harness.
-- [ ] Escrita: draft create → field update → delete (evidência no log do script).
-- [ ] Issue da missão associada ao #29.
-- [ ] Mesmo secret/contrato documentado nos cinco harnesses.
-- [ ] Sem credenciais em git; evidências só com metadados.
+- [x] Leitura: `gh project view/field-list/item-list` no #29 com token do harness.
+- [x] Escrita: draft create → field update → delete (evidência no log do script).
+- [x] Issue da missão associada ao #29.
+- [x] Mesmo secret/contrato documentado nos cinco harnesses.
+- [x] Sem credenciais em git; evidências só com metadados.
+
+Validação Cloud Agent (08/12/2026): **PASS** — [`docs/evidence/2026-12-08-github-projects-rw-pass.md`](./evidence/2026-12-08-github-projects-rw-pass.md).
 
 ## Relacionados
 
 - Missão: issue [#57](https://github.com/GabrielDBConsultoria/hq-mentoria/issues/57)
 - Project piloto: [#29](https://github.com/users/GabrielDBConsultoria/projects/29)
 - Histórico Mentoria: [#22](https://github.com/users/GabrielDBConsultoria/projects/22)
-- Evidência desta sessão: [`docs/evidence/2026-12-08-github-projects-diagnosis.md`](./evidence/2026-12-08-github-projects-diagnosis.md)
+- Diagnóstico (App token 403): [`docs/evidence/2026-12-08-github-projects-diagnosis.md`](./evidence/2026-12-08-github-projects-diagnosis.md)
+- Validação R/W (PAT): [`docs/evidence/2026-12-08-github-projects-rw-pass.md`](./evidence/2026-12-08-github-projects-rw-pass.md)

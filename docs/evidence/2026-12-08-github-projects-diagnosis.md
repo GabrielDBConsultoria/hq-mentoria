@@ -25,30 +25,17 @@
 - Harnesses cloud que herdam GitHub App connectors (Cursor, Codex Connector) repetirão o mesmo 403 até receberem PAT/App com Projects.
 - Issue `projectItems` vazia via GraphQL com o App token **não prova** que o item não está no Project — a associação pode ser invisível sem permissão Projects.
 
-## Bloqueio humano (único)
+## Bloqueio humano — **resolvido (08/12/2026, sessão seguinte)**
 
-Provisionar secret `GH_PROJECTS_TOKEN`:
+Secret `GH_PROJECTS_TOKEN` confirmado **SET/injetado** no Cloud Agent. Validação R/W: **PASS**.  
+Detalhes: [`2026-12-08-github-projects-rw-pass.md`](./2026-12-08-github-projects-rw-pass.md).
 
-- Classic PAT: scopes `repo` + `project`, **ou**
-- Fine-grained: acesso aos repos da mesa + **Projects Read and write** no user `GabrielDBConsultoria`.
+Issue probe [#56](https://github.com/GabrielDBConsultoria/hq-mentoria/issues/56) fechada com o PAT.
 
-Depois, no harness:
-
-```bash
-export GH_TOKEN="$GH_PROJECTS_TOKEN"
-./scripts/validate-github-projects.sh --issue 57
-```
-
-E fechar/apagar a issue probe [#56](https://github.com/GabrielDBConsultoria/hq-mentoria/issues/56) (create OK, close 403 para este token).
-
-## O que esta entrega já resolve
+## O que a entrega resolve
 
 - Causa raiz documentada com evidências.
 - Runbook nativo (`gh` → MCP → GraphQL).
 - Config reutilizável por harness.
-- Script de validação R/W reversível pronto para o secret.
-
-## O que falta para o critério de aceite pleno
-
-- Secret disponível neste (ou próximo) ambiente.
-- Execução PASS do script (leitura + draft write + cleanup + associação da #57 ao #29).
+- Script de validação R/W reversível (sem `--yes` em `item-delete`).
+- R/W comprovado no Project #29 + issue #57 associada.
