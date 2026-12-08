@@ -127,7 +127,7 @@ verificação e registro de decisões/precedentes, não como fonte de conteúdo 
 
 ## Trabalho coordenado: Project, issues e identificação
 
-**Project de execução.** O piloto atual de `hq-mentoria` é o [Project #29 — HQ Mentoria — Execução](https://github.com/users/GabrielDBConsultoria/projects/29). O [Project #22 "Mentoria"](https://github.com/users/GabrielDBConsultoria/projects/22) permanece histórico / rota de `hq-mulder`. Quando a sessão abrir na pasta de um repo e o link do Project for indicado, priorize as issues **daquele repo** dentro do Project. Sem o link, não presuma que o Project está em uso. Integração de harnesses (`gh project` / MCP oficial): ver [`docs/github-projects-integration.md`](./docs/github-projects-integration.md).
+**Project de execução.** O piloto atual de `hq-mentoria` é o [Project #29 — HQ Mentoria — Execução](https://github.com/users/GabrielDBConsultoria/projects/29). O [Project #22 "Mentoria"](https://github.com/users/GabrielDBConsultoria/projects/22) permanece histórico / rota de `hq-mulder`. Quando a sessão abrir na pasta de um repo e o link do Project for indicado, priorize as issues **daquele repo** dentro do Project. Sem o link, não presuma que o Project está em uso. Integração de harnesses (`gh project` / MCP oficial): ver [`docs/github-projects-integration.md`](./docs/github-projects-integration.md). Matriz homologado vs pendente e secrets nativos: [`docs/harness-configs/README.md`](./docs/harness-configs/README.md).
 
 **Issues são handoffs.** Qualquer agente do HQ pode assumir uma issue disponível, então cada issue deve bastar sozinha para quem chega sem contexto: situação, contexto, objetivo, estado atual, próximo passo, critério de pronto e fontes.
 
