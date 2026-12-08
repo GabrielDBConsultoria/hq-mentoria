@@ -1,0 +1,32 @@
+{
+  "$schema_note": "Cursor MCP snippet — enable official GitHub MCP with Projects toolset. Paste under mcpServers in Cursor MCP settings. Bind secret GH_PROJECTS_TOKEN via Cursor Cloud Environment secrets UI (never commit the value; never pass it as argv).",
+  "mcpServers": {
+    "github-projects": {
+      "command": "github-mcp-server",
+      "args": ["stdio", "--toolsets", "default,projects"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GH_PROJECTS_TOKEN}"
+      }
+    }
+  },
+  "remote_alternative": {
+    "github-projects-remote": {
+      "url": "https://api.githubcopilot.com/mcp/",
+      "headers": {
+        "X-MCP-Toolsets": "default,projects"
+      }
+    }
+  },
+  "homologation": {
+    "status": "homologated_rw",
+    "pilot_project": 29,
+    "evidence": "docs/evidence/2026-12-08-github-projects-rw-pass.md",
+    "notes": [
+      "Cursor Cloud Agent default auth is cursor[bot] installation token without Projects permission.",
+      "Environment secret GH_PROJECTS_TOKEN must be injected (classic PAT repo+project, or fine-grained Projects R/W).",
+      "Presence check only: printenv name >/dev/null; never print the value.",
+      "Built-in cursor-github MCP does not expose Projects tools — use official server or gh CLI.",
+      "list-available-secrets (app secrets) does not list Cloud Agent env secrets — use CLOUD_AGENT_INJECTED_SECRET_NAMES / presence check."
+    ]
+  }
+}

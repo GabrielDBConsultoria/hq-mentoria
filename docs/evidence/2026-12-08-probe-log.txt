@@ -1,0 +1,15 @@
+# Evidence snapshot — 2026-12-08T05:02:58Z
+
+## Auth identity
+{"data":{"viewer":{"login":"cursor[bot]"}}}
+## gh project view 29
+GraphQL: Could not resolve to a ProjectV2 with the number 29. (user.projectV2)
+
+## GraphQL projectsV2 list
+{"data":{"user":{"projectsV2":{"nodes":[]}}}}
+## MCP projects_get error (repro)
+403 Resource not accessible by integration on GET /users/GabrielDBConsultoria/projectsV2/29
+
+## Issue create vs mutate
+create issue: OK (#56 probe, #57 mission)
+comment/close: 403 Resource not accessible by integration
