@@ -1,5 +1,5 @@
 {
-  "_comment": "Merge these allow rules into .claude/settings.json permissions.allow so agents can operate Projects once GH_PROJECTS_TOKEN is present. Keep git push / pr merge in ask|deny as today.",
+  "_comment": "Merge allow_additions into .claude/settings.json permissions.allow. Do NOT put PAT values in this file or in committed env blocks — Claude Code does not expand ${VAR}; secrets come from the process/Cloud environment (see claude-code.github-projects.md). Keep git push / pr merge in ask|deny.",
   "permissions": {
     "allow_additions": [
       "Bash(gh project list*)",
@@ -23,8 +23,5 @@
       "PowerShell(gh project item-delete*)",
       "PowerShell(gh project item-archive*)"
     ]
-  },
-  "env": {
-    "GH_TOKEN": "${GH_PROJECTS_TOKEN}"
   }
 }

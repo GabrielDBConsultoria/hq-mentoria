@@ -1,18 +1,18 @@
 # Traycer — GitHub Projects
 
-## Contrato
+**Homologação:** pendente (mesmo contrato; fora do foco Orion desta expansão).
 
-- Secret: `GH_PROJECTS_TOKEN` (PAT com Projects R/W no user owner).
-- Ferramenta: `gh project` na worktree da mesa.
-- Validação: `scripts/validate-github-projects.sh`.
+## Secret nativo (prioridade)
+
+1. Env da sessão/worktree injetado pelo host Traycer / mesa (`GH_PROJECTS_TOKEN`).
+2. Não depender do token GitHub App do editor.
+3. Sem valor em argumentos, `.env` versionado ou handoff.
 
 ## Sessão
 
 ```bash
-export GH_TOKEN="$GH_PROJECTS_TOKEN"
+[[ -n "${GH_PROJECTS_TOKEN:-}${GH_TOKEN:-}" ]] && echo token_env=SET || echo token_env=UNSET
 cd <worktree-da-frente>
-gh project view 29 --owner GabrielDBConsultoria
+gh project view 29 --owner GabrielDBConsultoria --format json >/dev/null && echo view=OK
 ./scripts/validate-github-projects.sh --read-only
 ```
-
-Não depender do token do GitHub App do editor/host. Projects privados do user exigem PAT (ou App com permission Projects autorizada no user).

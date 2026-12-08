@@ -39,17 +39,28 @@ Escolher **uma**:
 
 Nome sugerido do secret (todos os harnesses): `GH_PROJECTS_TOKEN`.
 
-Nunca commitar o token. Não reutilizar PATs com escopos além de `repo` + `project`.
+### Segurança do secret (anti-exposição)
+
+Incidente recente: PAT vazou em `auth.log` da VPS. Regras:
+
+- Provisionar só via **store/UI nativa** do harness ou `EnvironmentFile` `0600` — nunca colar o valor em argv, issue, PR, Discord ou evidência.
+- Checagem: presença/ausência do **nome** da variável; nunca imprimir o valor.
+- Não versionar o valor. Não reutilizar PATs com escopos além de `repo` + `project`.
+- Detalhe por harness: [`docs/harness-configs/README.md`](./harness-configs/README.md).
 
 ### Variável de ambiente
 
+No runtime (já injetado pelo store nativo):
+
 ```bash
+# Só se GH_TOKEN ainda não estiver setado pelo ambiente:
 export GH_TOKEN="${GH_PROJECTS_TOKEN}"
-# ou, para MCP local:
+# MCP local (stdio), se usado:
 export GITHUB_PERSONAL_ACCESS_TOKEN="${GH_PROJECTS_TOKEN}"
 ```
 
-`gh` lê `GH_TOKEN` / `GITHUB_TOKEN`. O MCP oficial lê `GITHUB_PERSONAL_ACCESS_TOKEN`.
+`gh` lê `GH_TOKEN` / `GITHUB_TOKEN`. O MCP oficial lê `GITHUB_PERSONAL_ACCESS_TOKEN`.  
+O script `validate-github-projects.sh` faz o map `GH_PROJECTS_TOKEN` → `GH_TOKEN` quando necessário.
 
 ## Validação controlada (reversível)
 
@@ -150,15 +161,17 @@ Binary: [github/github-mcp-server releases](https://github.com/github/github-mcp
 
 ## Config por harness
 
-Snippets em [`docs/harness-configs/`](./harness-configs/):
+Índice e **matriz homologado vs pendente:** [`docs/harness-configs/README.md`](./harness-configs/README.md).
 
-| Harness | Arquivo | Nota |
-|---|---|---|
-| Cursor (Desktop / Cloud) | `cursor-mcp.github-projects.json` | Cloud precisa do secret `GH_PROJECTS_TOKEN`; o MCP built-in `cursor-github` **não** cobre Projects |
-| Codex | `codex.github-projects.md` | PAT no ambiente; CLI `gh project` ou MCP local |
-| Claude Code / Antigravity | `claude-code.settings.allowlist.json` | Allowlist `gh project *` já parcial; completar writes |
-| Traycer | `traycer.github-projects.md` | Mesmo contrato `GH_PROJECTS_TOKEN` + `gh` |
-| Hermes | `hermes.github-projects.md` | Preferir `gh` no worker; MCP opcional |
+| Harness | Arquivo | Secret nativo | Homologação #29 |
+|---|---|---|---|
+| Cursor Cloud | `cursor-mcp.github-projects.json` | Environment secrets Cloud | **Homologado** (R/W PASS) |
+| Claude Code | `claude-code.github-projects.md` + allowlist JSON | Cloud/host env; sem PAT em settings commitados | Pendente |
+| Codex | `codex.github-projects.md` | Env do host + `shell_environment_policy` | Pendente |
+| Antigravity CLI | `antigravity.github-projects.md` | Shell/Remote Environment variables | Pendente |
+| OpenCode | `opencode.github-projects.md` | Env do service **sem** valor em argv | Pendente |
+| Hermes | `hermes.github-projects.md` | Secret store / env do worker | Pendente |
+| Traycer | `traycer.github-projects.md` | Env da sessão | Pendente |
 
 ## Permissões GitHub App (referência)
 
@@ -172,13 +185,19 @@ Enquanto Apps de terceiros (Cursor, Codex Connector) não expuserem Projects, o 
 
 ## Critério de aceite
 
-- [x] Leitura: `gh project view/field-list/item-list` no #29 com token do harness.
-- [x] Escrita: draft create → field update → delete (evidência no log do script).
-- [x] Issue da missão associada ao #29.
-- [x] Mesmo secret/contrato documentado nos cinco harnesses.
-- [x] Sem credenciais em git; evidências só com metadados.
+### Piloto (Cursor Cloud × Project #29) — aprovado Orion
 
-Validação Cloud Agent (08/12/2026): **PASS** — [`docs/evidence/2026-12-08-github-projects-rw-pass.md`](./evidence/2026-12-08-github-projects-rw-pass.md).
+- [x] Leitura: `gh project view/field-list/item-list` no #29.
+- [x] Escrita: draft create → field update → delete.
+- [x] Issue da missão associada ao #29.
+- [x] Sem credenciais em git; evidências só com metadados.
+- [x] Evidência: [`docs/evidence/2026-12-08-github-projects-rw-pass.md`](./evidence/2026-12-08-github-projects-rw-pass.md).
+
+### Expansão multi-harness (docs)
+
+- [x] Contrato + secrets nativos documentados: Claude Code, Codex, Antigravity CLI, OpenCode, Hermes.
+- [x] Matriz **homologado vs pendente** em [`harness-configs/README.md`](./harness-configs/README.md).
+- [ ] Smoke R/W em cada harness pendente (bloqueado em provisionamento do secret no store nativo de cada um).
 
 ## Relacionados
 
